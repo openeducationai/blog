@@ -4,6 +4,8 @@ metadata:
   name: blog-backend-config
 spec:
   timeoutSec: 30
+  securityPolicy:
+    name: padho-ip-blocklist
   healthCheck:
     checkIntervalSec: 15
     port: 80
