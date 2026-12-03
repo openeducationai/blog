@@ -16,8 +16,6 @@ const blog = defineCollection({
     heroImageAlt: z.string().min(1),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).optional(),
-    // School classes a post is written for; padho.ai Home shows it only to students in them.
-    classes: z.array(z.number().int().min(1).max(12)).default([]),
   }),
 });
 

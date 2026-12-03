@@ -31,6 +31,8 @@ Before publication, read the article as a student: can the opening explain the p
 
 ## Durable records and checks
 
+Add each new article's school classes to `src/data/classes.json` (`"<slug>": [11]`: the classes whose syllabus teaches it, 1-12). padho.ai Home shows a post only to students in those classes; an article missing there never reaches Home. Never put classes in the article's frontmatter: the review hash covers the source's exact bytes.
+
 Create one history entry per new article (never overwrite unrelated entries):
 
 ```json
