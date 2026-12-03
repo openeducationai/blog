@@ -1,0 +1,22 @@
+import type { APIRoute } from 'astro';
+import { getImage } from 'astro:assets';
+import { articlePath, getPublishedPosts } from '../lib/blog';
+
+// Read by the padho.ai backend to put each post on Home for the classes it is written for.
+export const GET: APIRoute = async ({ site }) => {
+  const origin = site ?? new URL('https://padho.ai');
+  const posts = await Promise.all((await getPublishedPosts()).map(async (post) => {
+    const image = await getImage({ src: post.data.heroImage, width: 640, format: 'webp' });
+    return {
+      slug: post.id,
+      title: post.data.title,
+      description: post.data.description,
+      url: new URL(articlePath(post.id), origin).href,
+      image: new URL(image.src, origin).href,
+      category: post.data.category,
+      classes: post.data.classes,
+      published_at: post.data.pubDate.toISOString(),
+    };
+  }));
+  return new Response(JSON.stringify({ posts }), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+};
